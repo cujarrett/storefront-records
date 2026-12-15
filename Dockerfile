@@ -8,7 +8,7 @@ COPY . .
 RUN go tool gqlgen generate
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w" -o storefront-records .
 
-FROM ghcr.io/cujarrett/base-distroless:static-debian13@sha256:a8900525705863015823b54dc37e3ae497cc7bcd4025944c1758ec46dd74f77c
+FROM ghcr.io/cujarrett/base-distroless:static-debian13@sha256:d32af362ec58d073313aaadbb6f2a12f0dd65f3b85feb7a496865356c5249ec5
 COPY --from=builder /app/storefront-records /storefront-records
 # The platform reads the schema from this path in the image and publishes it.
 COPY schema.graphql /schema.graphql
