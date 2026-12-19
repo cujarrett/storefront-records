@@ -29,7 +29,7 @@ Before telling the user to commit, always run `/security-review`. Once it confir
 
 ## Build tool: `just`, not `make`
 
-`just --list` shows every recipe. `just ci` before pushing. `just check` runs the schema check against the test variant, the same one CI runs. gqlgen output is gitignored, and every recipe regenerates it first.
+`just --list` shows every recipe. `just ci` before pushing. `just check` runs the schema check against the test variant, the same one CI runs. gqlgen output is gitignored except `graph/model/`, which Renovate needs. Every recipe regenerates it first. Commit `graph/model/` when the schema changes.
 
 ## CI
 

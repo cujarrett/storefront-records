@@ -1,7 +1,8 @@
 # gqlgen output. Every build regenerates it from schema.graphql.
+# graph/model stays in git, because Renovate never runs gqlgen.
+# graph/data.go imports it, and Renovate's go get fails on a missing import.
 graph/generated.go
 graph/federation.go
-graph/model/
 /storefront-records
 *.log
 .DS_Store
